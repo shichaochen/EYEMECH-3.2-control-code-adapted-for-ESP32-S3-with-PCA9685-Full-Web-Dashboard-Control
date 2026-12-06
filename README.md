@@ -68,6 +68,8 @@ The firmware is an Arduino sketch in the `EyeMech/` folder. The easiest path is 
 arduino-cli compile --upload -p <YOUR_PORT> --fqbn esp32:esp32:esp32 ./EyeMech
 ```
 
+> **Arduino core version:** works with core 2.0.x and 3.x (e.g. 3.3.10-cn). Core 3.x removed `ledcSetup()`/`ledcAttachPin()`; `LedcServo` selects the right LEDC API automatically via `ESP_ARDUINO_VERSION_MAJOR`. In China, install the 3.x core from Espressif's domestic mirror (the `-cn` versions).
+
 One external library is required: **WebSockets by Links2004** (install it via the Library Manager). You can also open `EyeMech/EyeMech.ino` in the Arduino IDE and upload from there.
 
 ### 2. Connect to the eyes
